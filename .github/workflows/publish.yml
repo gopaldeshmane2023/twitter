@@ -1,0 +1,98 @@
+name: Publish posts
+
+on:
+  schedule:
+    - cron: "30 1 * * *"   # 01:30 UTC = 07:00 IST
+    - cron: "0 7 * * *"    # 07:00 UTC = 12:30 IST
+    - cron: "0 14 * * *"   # 14:00 UTC = 19:30 IST
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: generate and show the post but do NOT publish or save anything"
+        type: boolean
+        default: true
+      slot:
+        description: "Slot to publish for (auto = pick from current time)"
+        type: choice
+        options: [auto, morning, afternoon, evening]
+        default: auto
+      force_new_slot:
+        description: "Treat this run as a brand-new extra slot (bypasses the one-post-per-slot guard)"
+        type: boolean
+        default: false
+      verify_credentials:
+        description: "Only check that the X credentials work (posts nothing)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: motivationhub-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Verify X credentials
+        if: ${{ inputs.verify_credentials }}
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+        run: python -m scripts.publish_x --verify
+
+      - name: Generate, filter and publish one post
+        if: ${{ !inputs.verify_credentials }}
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_PROVIDER: ${{ vars.AI_PROVIDER }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+          AI_BASE_URL: ${{ vars.AI_BASE_URL }}
+          BOT_CONTACT: ${{ vars.BOT_CONTACT }}
+          MH_DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          MH_SLOT: ${{ inputs.slot || 'auto' }}
+          MH_FORCE: ${{ inputs.force_new_slot || 'false' }}
+        run: python -m scripts.scheduler
+
+      - name: Commit updated data
+        if: always()
+        run: |
+          git config user.name "motivationhub-bot"
+          git config user.email "motivationhub-bot@users.noreply.github.com"
+          git add data reports
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(data): publish run $(date -u +%Y-%m-%dT%H:%MZ)"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt ${attempt} failed; retrying..."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Could not push data changes after 5 attempts"
+          exit 1

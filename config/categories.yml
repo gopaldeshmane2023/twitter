@@ -1,0 +1,95 @@
+# Content categories. Edit freely.
+#   enabled : include/exclude a category from generation
+#   weight  : relative probability of being picked (higher = more often)
+#   hashtags: the ONLY hashtags the quality filter will accept for this category
+# Initially prioritised: discipline, success, life_lessons, mental_strength (weight 5).
+
+generic_hashtags:
+  - "#Motivation"
+  - "#Mindset"
+  - "#SelfImprovement"
+  - "#GrowthMindset"
+
+banned_hashtags:
+  - "#Follow4Follow"
+  - "#F4F"
+  - "#Like4Like"
+  - "#FollowBack"
+  - "#TeamFollowBack"
+  - "#Giveaway"
+  - "#Trending"
+  - "#RT"
+  - "#FF"
+
+categories:
+  discipline:
+    name: Discipline and Consistency
+    enabled: true
+    weight: 5
+    description: Showing up daily, habits, routines, doing the work when motivation is gone.
+    keywords: [discipline, habit, habits, consistency, routine, daily, practice, persist, commitment, self-control]
+    hashtags: ["#Discipline", "#Consistency", "#Habits", "#SelfDiscipline", "#DailyHabits"]
+
+  success:
+    name: Success and Ambition
+    enabled: true
+    weight: 5
+    description: Setting big goals, taking action, patience with long-term results, ambition.
+    keywords: [success, goal, goals, ambition, achieve, achievement, dream, vision, win, purpose, work, action]
+    hashtags: ["#Success", "#Ambition", "#Goals", "#Hustle", "#Achievement"]
+
+  life_lessons:
+    name: Life Lessons and Wisdom
+    enabled: true
+    weight: 5
+    description: Hard-won perspective, time, regret, choices, simple truths about living well.
+    keywords: [life, wisdom, lesson, time, choice, regret, experience, truth, age, change, mistakes]
+    hashtags: ["#LifeLessons", "#Wisdom", "#Perspective", "#LifeAdvice", "#Reflection"]
+
+  mental_strength:
+    name: Mental Strength
+    enabled: true
+    weight: 5
+    description: Resilience, handling failure and fear, staying calm, grit, bouncing back.
+    keywords: [strength, resilience, courage, fear, fail, failure, hardship, struggle, grit, tough, calm, pain]
+    hashtags: ["#MentalStrength", "#Resilience", "#Grit", "#MentalToughness", "#Courage"]
+
+  knowledge:
+    name: Knowledge and Personal Growth
+    enabled: true
+    weight: 1
+    description: Learning, reading, curiosity, skill-building, becoming a little better each week.
+    keywords: [learn, learning, read, reading, knowledge, curious, curiosity, skill, study, growth, book, improve]
+    hashtags: ["#PersonalGrowth", "#Learning", "#Reading", "#SelfGrowth", "#Curiosity"]
+
+  wealth:
+    name: Wealth and Financial Mindset
+    enabled: true
+    weight: 1
+    description: Saving, patience, value creation, spending with intention (no investment advice, no promises).
+    keywords: [money, wealth, save, saving, invest, financial, income, spend, spending, rich, value, budget]
+    hashtags: ["#FinancialMindset", "#MoneyMindset", "#Wealth", "#Saving", "#FinancialFreedom"]
+
+  relationships:
+    name: Relationships and Self-Respect
+    enabled: true
+    weight: 1
+    description: Boundaries, self-worth, choosing people well, honest communication.
+    keywords: [relationship, respect, boundary, boundaries, friend, friends, love, trust, worth, people, loyalty]
+    hashtags: ["#SelfRespect", "#Boundaries", "#SelfWorth", "#Relationships", "#Growth"]
+
+  fitness:
+    name: Fitness and Health
+    enabled: true
+    weight: 1
+    description: Moving daily, sleep, small healthy habits, showing up for training (no medical claims).
+    keywords: [fitness, health, body, exercise, train, training, workout, sleep, energy, walk, run, strong]
+    hashtags: ["#Fitness", "#Health", "#Wellness", "#HealthyHabits", "#Training"]
+
+  spirituality:
+    name: Spirituality and Inner Peace
+    enabled: true
+    weight: 1
+    description: Stillness, gratitude, acceptance, letting go, living with presence.
+    keywords: [peace, calm, still, stillness, gratitude, mindful, present, soul, spirit, acceptance, silence, inner]
+    hashtags: ["#InnerPeace", "#Mindfulness", "#Gratitude", "#Stillness", "#Peace"]

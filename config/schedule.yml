@@ -1,0 +1,48 @@
+# Publishing schedule and engine settings.
+# NOTE: GitHub Actions reads cron times from .github/workflows/publish.yml (UTC).
+# The "time" values below (IST) are used by scripts/scheduler.py to work out which
+# slot a run belongs to. If you change a time here, change the cron line too.
+# (IST = UTC+5:30.)  07:00 IST = 01:30 UTC | 12:30 IST = 07:00 UTC | 19:30 IST = 14:00 UTC
+
+timezone: Asia/Kolkata
+
+# A run is attributed to the most recent slot that started within this many minutes.
+# Covers GitHub's cron delays. Keep it well below the gap between two slots (330 min).
+catch_up_window_minutes: 150
+
+slots:
+  - id: morning
+    time: "07:00"
+    cron_utc: "30 1 * * *"
+  - id: afternoon
+    time: "12:30"
+    cron_utc: "0 7 * * *"
+  - id: evening
+    time: "19:30"
+    cron_utc: "0 14 * * *"
+
+generation:
+  candidates_per_cycle: 5          # posts requested from the AI per cycle
+  select_per_cycle: 3              # best N queued for publishing; the rest wait in reserve
+  max_generation_attempts_per_slot: 2
+  max_publish_attempts_per_slot: 2 # only used when X rejects a specific post (e.g. duplicate)
+
+retention:
+  history_days: 365                # published-post history (spec minimum is 90)
+  attempts_days: 120
+  idea_days: 120
+  reserve_days: 30
+  rejected_days: 14
+
+quality:
+  min_score: 65
+  max_chars: 280
+  min_body_chars: 40
+  max_body_chars: 240
+  min_hashtags: 2
+  max_hashtags: 4
+  seq_threshold: 0.75              # character-level similarity treated as "substantially similar"
+  jaccard_threshold: 0.55          # word-overlap similarity treated as "substantially similar"
+  shingle_size: 8                  # 8 identical consecutive words as a source = copied text
+  max_exclamations: 2
+  max_emojis: 1
