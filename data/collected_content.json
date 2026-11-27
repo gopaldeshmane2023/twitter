@@ -1,6 +1,1284 @@
 {
   "version": 1,
-  "updated_at": null,
-  "sources_state": {},
-  "ideas": []
+  "updated_at": "2026-11-27T02:37:16Z",
+  "sources_state": {
+    "zenquotes": {
+      "last_fetched": "2026-11-27T02:37:16Z",
+      "status": "ok",
+      "count": 50,
+      "error": null
+    },
+    "gutenberg_meditations": {
+      "last_attempt": "2026-11-27T02:37:16Z",
+      "status": "error",
+      "error": "robots.txt disallows (or could not confirm) access to https://www.gutenberg.org/cache/epub/2680/pg2680.txt"
+    },
+    "gutenberg_as_a_man_thinketh": {
+      "last_attempt": "2026-11-27T02:37:16Z",
+      "status": "error",
+      "error": "robots.txt disallows (or could not confirm) access to https://www.gutenberg.org/cache/epub/4507/pg4507.txt"
+    },
+    "rss_zenhabits": {
+      "last_fetched": "2026-11-27T02:37:16Z",
+      "status": "ok",
+      "count": 15,
+      "error": null
+    },
+    "rss_tinybuddha": {
+      "last_fetched": "2026-11-27T02:37:16Z",
+      "status": "ok",
+      "count": 10,
+      "error": null
+    }
+  },
+  "ideas": [
+    {
+      "id": "7d8c027185a3",
+      "text": "You’re Not Too Much Just Because Someone Else Needs Less",
+      "context": "“Being myself doesn’t give me unlimited access to somebody else’s attention.” I am a talkative person. Not “occasionally enjoys conversation” talkative. I can answer a question, take three side roads,",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_tinybuddha",
+      "source_name": "Tiny Buddha (RSS)",
+      "source_type": "rss",
+      "url": "https://tinybuddha.com/blog/youre-not-too-much-just-because-someone-else-needs-less/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "tinybuddha.com",
+      "fetched_at": "2026-11-27T02:38:18Z",
+      "categories": [
+        "fitness"
+      ]
+    },
+    {
+      "id": "2e5f6911020c",
+      "text": "When My Body Stopped Working: How I Found Hope Again",
+      "context": "“We must be willing to let go of the life we planned so as to have the life that is waiting for us.” ~Joseph Campbell Ten years ago, my life underwent a catastrophic software crash. I was a typically ",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_tinybuddha",
+      "source_name": "Tiny Buddha (RSS)",
+      "source_type": "rss",
+      "url": "https://tinybuddha.com/blog/when-my-body-stopped-working-how-i-found-hope-again/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "tinybuddha.com",
+      "fetched_at": "2026-11-27T02:38:18Z",
+      "categories": [
+        "success",
+        "life_lessons"
+      ]
+    },
+    {
+      "id": "c846b329ff87",
+      "text": "The Year I Stopped Making Everything So Big",
+      "context": "When I was sixteen, I fell off a cliff. That sounds like the beginning of a dramatic story about how I suddenly understood how precious life was and realized I should never waste another moment. But a",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_tinybuddha",
+      "source_name": "Tiny Buddha (RSS)",
+      "source_type": "rss",
+      "url": "https://tinybuddha.com/blog/the-year-i-stopped-making-everything-so-big/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "tinybuddha.com",
+      "fetched_at": "2026-11-27T02:38:18Z",
+      "categories": [
+        "life_lessons"
+      ]
+    },
+    {
+      "id": "31a7af18d7fa",
+      "text": "The Life I Lost While Trying to Avoid Pain",
+      "context": "“No one ever told me that grief felt so like fear.” ~C.S. Lewis I was in my early twenties when I lost Stephanie, the woman I was going to marry. She died unexpectedly on a quiet Tuesday when she was ",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_tinybuddha",
+      "source_name": "Tiny Buddha (RSS)",
+      "source_type": "rss",
+      "url": "https://tinybuddha.com/blog/the-life-i-lost-while-trying-to-avoid-pain/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "tinybuddha.com",
+      "fetched_at": "2026-11-27T02:38:18Z",
+      "categories": [
+        "mental_strength",
+        "life_lessons"
+      ]
+    },
+    {
+      "id": "2a80ca4118fb",
+      "text": "A Reminder of How Good People Can Be",
+      "context": "The holiday season can be joyful, stressful, difficult, or beautiful. It all depends on what you’re going through. And with so much negativity in the world, it can be easy to lose sight of all the goo",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_tinybuddha",
+      "source_name": "Tiny Buddha (RSS)",
+      "source_type": "rss",
+      "url": "https://tinybuddha.com/blog/a-reminder-of-how-good-people-can-be/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "tinybuddha.com",
+      "fetched_at": "2026-11-27T02:38:18Z",
+      "categories": [
+        "relationships"
+      ]
+    },
+    {
+      "id": "b7076b7c9562",
+      "text": "The Devastating Cost of Watering Yourself Down for Approval",
+      "context": "I don’t have many childhood memories. But there is one memory from my eighth birthday that I’ve carried with me for a long time. And curiously, I’ve watched as it’s taken different shapes along my jou",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_tinybuddha",
+      "source_name": "Tiny Buddha (RSS)",
+      "source_type": "rss",
+      "url": "https://tinybuddha.com/blog/the-devastating-cost-of-watering-yourself-down-for-approval/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "tinybuddha.com",
+      "fetched_at": "2026-11-27T02:38:18Z",
+      "categories": [
+        "life_lessons",
+        "knowledge"
+      ]
+    },
+    {
+      "id": "fae7cb7f3e3e",
+      "text": "When Self-Awareness Makes You Easy to Blame",
+      "context": "A friend and I met for a drink because there was something I wanted to talk about. She had a habit of interrupting me. I would start telling her something, and halfway through, she would pick up on on",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_tinybuddha",
+      "source_name": "Tiny Buddha (RSS)",
+      "source_type": "rss",
+      "url": "https://tinybuddha.com/blog/when-self-awareness-makes-you-easy-to-blame/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "tinybuddha.com",
+      "fetched_at": "2026-11-27T02:38:18Z",
+      "categories": [
+        "relationships",
+        "discipline"
+      ]
+    },
+    {
+      "id": "e77db5c1fb5d",
+      "text": "What My Illness Taught Me About Where Worry Lives",
+      "context": "“We are more often frightened than hurt; and we suffer more from imagination than from reality.” ~Seneca Before I had a name for it, I had pain. A deep, chronic pain in my stomach and my back that med",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_tinybuddha",
+      "source_name": "Tiny Buddha (RSS)",
+      "source_type": "rss",
+      "url": "https://tinybuddha.com/blog/what-my-illness-taught-me-about-where-worry-lives/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "tinybuddha.com",
+      "fetched_at": "2026-11-27T02:38:18Z",
+      "categories": [
+        "mental_strength"
+      ]
+    },
+    {
+      "id": "7a3aaa288306",
+      "text": "The Thing That Was Missing and What I Know Now",
+      "context": "“When we are no longer able to change a situation, we are challenged to change ourselves.” ~Viktor E. Frankl, Man’s Search for Meaning I woke from a dream with the disturbing feeling that something es",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_tinybuddha",
+      "source_name": "Tiny Buddha (RSS)",
+      "source_type": "rss",
+      "url": "https://tinybuddha.com/blog/the-thing-that-was-missing-and-what-i-know-now/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "tinybuddha.com",
+      "fetched_at": "2026-11-27T02:38:18Z",
+      "categories": [
+        "success",
+        "life_lessons"
+      ]
+    },
+    {
+      "id": "1a34ccfb7d5c",
+      "text": "Why Knowing Better Doesn’t Always Help You Change",
+      "context": "“You can’t stop the waves, but you can learn to surf.” ~Jon Kabat-Zinn My three-and-a-half-year-old daughter was playing at the park when her eyes began crossing and uncrossing. One moment she was mov",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_tinybuddha",
+      "source_name": "Tiny Buddha (RSS)",
+      "source_type": "rss",
+      "url": "https://tinybuddha.com/blog/why-knowing-better-doesnt-always-help-you-change/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "tinybuddha.com",
+      "fetched_at": "2026-11-27T02:38:18Z",
+      "categories": [
+        "success",
+        "life_lessons"
+      ]
+    },
+    {
+      "id": "6ff8a6d15e0d",
+      "text": "Letting Go of Regrets",
+      "context": "By Leo Babauta Someone recently asked me about dealing with regrets — something from the past that bothers them on a daily basis. I’m asking about choices I made in the past that brought me to a place",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_zenhabits",
+      "source_name": "Zen Habits (RSS)",
+      "source_type": "rss",
+      "url": "https://zenhabits.net/regrets/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "zenhabits.net",
+      "fetched_at": "2026-11-27T02:38:17Z",
+      "categories": [
+        "life_lessons",
+        "discipline"
+      ]
+    },
+    {
+      "id": "260a2e105768",
+      "text": "Sacred Bow: My Yearly Intentional Ritual",
+      "context": "By Leo Babauta Every year for the last 7 years, I’ve done a year-end ritual called Sacred Bow … and I’ve invited members of my Fearless Living Academy to do it with me every year. It’s one of the most",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_zenhabits",
+      "source_name": "Zen Habits (RSS)",
+      "source_type": "rss",
+      "url": "https://zenhabits.net/sacred-bow/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "zenhabits.net",
+      "fetched_at": "2026-11-27T02:38:17Z",
+      "categories": [
+        "mental_strength"
+      ]
+    },
+    {
+      "id": "041baea89cc6",
+      "text": "Do Less, But Care More",
+      "context": "By Leo Babauta Most of us feel spread too thin, overwhelmed, with not enough time for all the things we care about. It might be that we’re spreading our care too thin — we’re trying to care about ever",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_zenhabits",
+      "source_name": "Zen Habits (RSS)",
+      "source_type": "rss",
+      "url": "https://zenhabits.net/less-more/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "zenhabits.net",
+      "fetched_at": "2026-11-27T02:38:17Z",
+      "categories": [
+        "knowledge",
+        "life_lessons"
+      ]
+    },
+    {
+      "id": "4f22a4e1af53",
+      "text": "You Don’t Have to Earn Your Rest",
+      "context": "By Leo Babauta Something I’ve noticed is that a lot of us have an ingrained belief that we can take some time off to rest if we’ve worked hard enough. Or often it’s like, “I’ll rest now so I can be mo",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_zenhabits",
+      "source_name": "Zen Habits (RSS)",
+      "source_type": "rss",
+      "url": "https://zenhabits.net/earn-rest/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "zenhabits.net",
+      "fetched_at": "2026-11-27T02:38:17Z",
+      "categories": [
+        "success",
+        "life_lessons"
+      ]
+    },
+    {
+      "id": "191f395ccaa7",
+      "text": "The Joy of Falling Behind",
+      "context": "By Leo Babauta A lot of people right now are feeling like they just can’t keep up with everything — it’s just too much. And it feels like the pace of everything we have to keep up with is accelerating",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_zenhabits",
+      "source_name": "Zen Habits (RSS)",
+      "source_type": "rss",
+      "url": "https://zenhabits.net/falling-behind/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "zenhabits.net",
+      "fetched_at": "2026-11-27T02:38:17Z",
+      "categories": [
+        "relationships"
+      ]
+    },
+    {
+      "id": "1d35b1321864",
+      "text": "How to Be Mentally Flexible",
+      "context": "By Leo Babauta A flexible approach to life is far more valuable than most people realize. Our minds can become too rigid. We want to be right, we want to do things a certain way, we want things to go ",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_zenhabits",
+      "source_name": "Zen Habits (RSS)",
+      "source_type": "rss",
+      "url": "https://zenhabits.net/mentally-flexible/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "zenhabits.net",
+      "fetched_at": "2026-11-27T02:38:17Z",
+      "categories": [
+        "relationships",
+        "life_lessons"
+      ]
+    },
+    {
+      "id": "3aa7850aa525",
+      "text": "Get Support When You’re Stuck in Your Life",
+      "context": "By Leo Babauta Most people I know are unwilling to ask for help when they’re stuck, because it’s a bit embarrassing. That’s understandable. But we all get stuck sometimes — we want to get out of a rut",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_zenhabits",
+      "source_name": "Zen Habits (RSS)",
+      "source_type": "rss",
+      "url": "https://zenhabits.net/fla-support/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "zenhabits.net",
+      "fetched_at": "2026-11-27T02:38:17Z",
+      "categories": [
+        "life_lessons",
+        "relationships"
+      ]
+    },
+    {
+      "id": "6c5cf271e2f5",
+      "text": "Staying Grounded Without Checking Out",
+      "context": "By Leo Babauta A lot of people right now are feeling exhaustion from the news, the economy, politics, wars, the AI frenzy … it’s a lot to deal with. People tend to have two responses to feeling like t",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_zenhabits",
+      "source_name": "Zen Habits (RSS)",
+      "source_type": "rss",
+      "url": "https://zenhabits.net/staying-grounded/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "zenhabits.net",
+      "fetched_at": "2026-11-27T02:38:17Z",
+      "categories": [
+        "relationships"
+      ]
+    },
+    {
+      "id": "331c0afec742",
+      "text": "The Practice of Doing Less, On Purpose",
+      "context": "By Leo Babauta These days, a lot of people I talk to are feeling burnout — exhaustion from endless work that can often feel pointless, overloaded lives with not enough restorative rest, constant reply",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_zenhabits",
+      "source_name": "Zen Habits (RSS)",
+      "source_type": "rss",
+      "url": "https://zenhabits.net/doing-less/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "zenhabits.net",
+      "fetched_at": "2026-11-27T02:38:17Z",
+      "categories": [
+        "success",
+        "relationships"
+      ]
+    },
+    {
+      "id": "ab018475d281",
+      "text": "Finding Steadiness When the Ground Feels Shaky",
+      "context": "By Leo Babauta These days, the world (and our lives) can feel out of control — alarming news, a wild political situation, global warming and economic markets all in turmoil. When things feel this shak",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_zenhabits",
+      "source_name": "Zen Habits (RSS)",
+      "source_type": "rss",
+      "url": "https://zenhabits.net/steadiness/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "zenhabits.net",
+      "fetched_at": "2026-11-27T02:38:17Z",
+      "categories": []
+    },
+    {
+      "id": "0f4d037a7c2f",
+      "text": "Bonus Coaching Calls: Small Commitment to Create Action in Your Life",
+      "context": "By Leo Babauta I’m a big proponent of a small effort that creates a big amount of change. A big part of my Zen Habits journey (and teachings) over the years is discovering and sharing small things tha",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_zenhabits",
+      "source_name": "Zen Habits (RSS)",
+      "source_type": "rss",
+      "url": "https://zenhabits.net/fla-bonus-coaching/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "zenhabits.net",
+      "fetched_at": "2026-11-27T02:38:17Z",
+      "categories": [
+        "discipline",
+        "life_lessons"
+      ]
+    },
+    {
+      "id": "6aca22a43471",
+      "text": "The Human Habits That Still Matter",
+      "context": "By Leo Babauta These days, you can’t avoid hearing and thinking about AI — it’s all around us, and it’s taking over the world. So much of our lives are being automated … which in some ways is breathta",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_zenhabits",
+      "source_name": "Zen Habits (RSS)",
+      "source_type": "rss",
+      "url": "https://zenhabits.net/human-habits/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "zenhabits.net",
+      "fetched_at": "2026-11-27T02:38:17Z",
+      "categories": [
+        "discipline",
+        "spirituality"
+      ]
+    },
+    {
+      "id": "8d080bd880d8",
+      "text": "How to Stop Trying to Optimize Your Life",
+      "context": "By Leo Babauta These days, so many people are trying to optimize their lives in every way — and I’m as guilty as anyone. Life optimization seems to be the theme for many of us. But the thing is … it n",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_zenhabits",
+      "source_name": "Zen Habits (RSS)",
+      "source_type": "rss",
+      "url": "https://zenhabits.net/optimizing/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "zenhabits.net",
+      "fetched_at": "2026-11-27T02:38:17Z",
+      "categories": [
+        "relationships",
+        "life_lessons"
+      ]
+    },
+    {
+      "id": "63f36a4cd78b",
+      "text": "The Phone Addiction Loop, & How to Break It",
+      "context": "By Leo Babauta I’ve talked to close to a dozen people recently who have been struggling with phone addiction — it seems to be widespread, across all generations these days. It’s not just a trivial pro",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_zenhabits",
+      "source_name": "Zen Habits (RSS)",
+      "source_type": "rss",
+      "url": "https://zenhabits.net/phone-loop/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "zenhabits.net",
+      "fetched_at": "2026-11-27T02:38:17Z",
+      "categories": [
+        "relationships",
+        "knowledge"
+      ]
+    },
+    {
+      "id": "4369797f655f",
+      "text": "When the Work Feels Hard",
+      "context": "By Leo Babauta Sometimes, it just feels like the work you’ve got in front of you is hard: you aren’t feeling up to it, you want to turn to distractions. That’s completely normal — most of have these d",
+      "kind": "headline",
+      "author": null,
+      "source_id": "rss_zenhabits",
+      "source_name": "Zen Habits (RSS)",
+      "source_type": "rss",
+      "url": "https://zenhabits.net/hard-work/",
+      "license": "Public RSS feed. Only headlines and short summaries are stored as topic hints, with the link kept for attribution. Never copied into posts.",
+      "attribution": "zenhabits.net",
+      "fetched_at": "2026-11-27T02:38:17Z",
+      "categories": [
+        "success",
+        "life_lessons"
+      ]
+    },
+    {
+      "id": "efaf93ded7e1",
+      "text": "Patience is a bitter plant, but its fruit is sweet.",
+      "context": "",
+      "kind": "quote",
+      "author": "Chinese Proverb",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "da6668d570f1",
+      "text": "The destiny of man is in his own soul.",
+      "context": "",
+      "kind": "quote",
+      "author": "Herodotus",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "spirituality"
+      ]
+    },
+    {
+      "id": "802b0c92318d",
+      "text": "The greatest mistake you can make in life is to be continually fearing you will make one.",
+      "context": "",
+      "kind": "quote",
+      "author": "Elbert Hubbard",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "mental_strength",
+        "life_lessons"
+      ]
+    },
+    {
+      "id": "3553ca617aac",
+      "text": "We are all here for some special reason.",
+      "context": "",
+      "kind": "quote",
+      "author": "Robin Sharma",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "45b27194acea",
+      "text": "At first dreams seem impossible, then improbable, then inevitable.",
+      "context": "",
+      "kind": "quote",
+      "author": "Christopher Reeve",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "success"
+      ]
+    },
+    {
+      "id": "0faea6b5b764",
+      "text": "We can choose to look at whatever we want. We can look at what's wrong in our life or we can look at what's right.",
+      "context": "",
+      "kind": "quote",
+      "author": "Sonia Ricotti",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "life_lessons"
+      ]
+    },
+    {
+      "id": "69114c1d7a89",
+      "text": "There's no coming to consciousness without pain",
+      "context": "",
+      "kind": "quote",
+      "author": "Carl Jung",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "mental_strength"
+      ]
+    },
+    {
+      "id": "c8a97882eb5e",
+      "text": "We can't help everyone, but everyone can help someone.",
+      "context": "",
+      "kind": "quote",
+      "author": "Ronald Reagan",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "8da14deebe90",
+      "text": "Do Something. If it works, do more of it. If it doesn't, do something else.",
+      "context": "",
+      "kind": "quote",
+      "author": "Franklin D. Roosevelt",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "success"
+      ]
+    },
+    {
+      "id": "5165265d8a08",
+      "text": "Passion is born deaf and dumb.",
+      "context": "",
+      "kind": "quote",
+      "author": "Honore de Balzac",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "bcd4a6a35374",
+      "text": "There is nothing more truly artistic than to love people.",
+      "context": "",
+      "kind": "quote",
+      "author": "Vincent van Gogh",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "relationships"
+      ]
+    },
+    {
+      "id": "d1d3e3090104",
+      "text": "If you can't explain it simply, you don't understand it well enough.",
+      "context": "",
+      "kind": "quote",
+      "author": "Albert Einstein",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "fb2b8a1e1b8d",
+      "text": "Short cuts make long delays.",
+      "context": "",
+      "kind": "quote",
+      "author": "J.R.R. Tolkien",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "956e90d8c466",
+      "text": "Coming together is a beginning, staying together is progress, and working together is success.",
+      "context": "",
+      "kind": "quote",
+      "author": "Henry Ford",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "success"
+      ]
+    },
+    {
+      "id": "325d62a702e5",
+      "text": "What you resist, persists.",
+      "context": "",
+      "kind": "quote",
+      "author": "Carl Jung",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "discipline"
+      ]
+    },
+    {
+      "id": "ce846c62cff8",
+      "text": "The one who praises you is a thief. The one who criticizes you is your true friend.",
+      "context": "",
+      "kind": "quote",
+      "author": "Seungsahn",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "relationships"
+      ]
+    },
+    {
+      "id": "21472612c63c",
+      "text": "Working hard for something we don't care about is called stress: Working hard for something we love is called passion.",
+      "context": "",
+      "kind": "quote",
+      "author": "Simon Sinek",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "success",
+        "relationships"
+      ]
+    },
+    {
+      "id": "94744df2265b",
+      "text": "Peace is the result of retraining your mind to process life as it is, rather than as you think it should be.",
+      "context": "",
+      "kind": "quote",
+      "author": "Wayne Dyer",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "fitness",
+        "spirituality"
+      ]
+    },
+    {
+      "id": "90a4d2cc1cf0",
+      "text": "Hardly anybody recognizes the most significant moments of their life at the time they happen.",
+      "context": "",
+      "kind": "quote",
+      "author": "W.P. Kinsella",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "life_lessons",
+        "fitness"
+      ]
+    },
+    {
+      "id": "7685db1334e3",
+      "text": "Be kind whenever possible. It is always possible.",
+      "context": "",
+      "kind": "quote",
+      "author": "Dalai Lama",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "a5a025e6ba05",
+      "text": "Most of us live our lives by accident - we live as it happens. Fulfilment comes when we live our lives on purpose.",
+      "context": "",
+      "kind": "quote",
+      "author": "Simon Sinek",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "success"
+      ]
+    },
+    {
+      "id": "8fe36e0ce3f8",
+      "text": "Our greatest fears lie in anticipation.",
+      "context": "",
+      "kind": "quote",
+      "author": "Honore de Balzac",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "mental_strength"
+      ]
+    },
+    {
+      "id": "534ff2b85e6e",
+      "text": "Behind every cloud is another cloud.",
+      "context": "",
+      "kind": "quote",
+      "author": "Judy Garland",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "c730cddd3cd5",
+      "text": "Plants grow weak without wind.",
+      "context": "",
+      "kind": "quote",
+      "author": "Maxime Lagace",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "success"
+      ]
+    },
+    {
+      "id": "c1f2793bf0af",
+      "text": "You don't need anybody to tell you who you are or what you are. You are what you are!",
+      "context": "",
+      "kind": "quote",
+      "author": "John Lennon",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "fitness"
+      ]
+    },
+    {
+      "id": "5417ab593a2b",
+      "text": "Change yourself - you are in control.",
+      "context": "",
+      "kind": "quote",
+      "author": "Mahatma Gandhi",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "life_lessons"
+      ]
+    },
+    {
+      "id": "a80977a18d8b",
+      "text": "The mind is the limit.",
+      "context": "",
+      "kind": "quote",
+      "author": "Arnold Schwarzenegger",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "c94401e67eaa",
+      "text": "Whatever you believe with feeling becomes your reality.",
+      "context": "",
+      "kind": "quote",
+      "author": "Brian Tracy",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "64c20372171b",
+      "text": "Those who attain the middle Dominate the whole.",
+      "context": "",
+      "kind": "quote",
+      "author": "Ming-Dao Deng",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "13ed9b893374",
+      "text": "Every saint has a past, and every sinner has a future.",
+      "context": "",
+      "kind": "quote",
+      "author": "Oscar Wilde",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "spirituality"
+      ]
+    },
+    {
+      "id": "1c49d804e3ba",
+      "text": "It is not how much we have, but how much we enjoy, that makes happiness.",
+      "context": "",
+      "kind": "quote",
+      "author": "Charles Spurgeon",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "fc5e49aca378",
+      "text": "To handle yourself, use your head; to handle others, use your heart.",
+      "context": "",
+      "kind": "quote",
+      "author": "Eleanor Roosevelt",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "6e05d41ebc51",
+      "text": "Knowing yourself is the beginning of all wisdom.",
+      "context": "",
+      "kind": "quote",
+      "author": "Aristotle",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "success",
+        "life_lessons"
+      ]
+    },
+    {
+      "id": "ad12f5405b99",
+      "text": "The future belongs to those who learn more skills and combine them in creative ways.",
+      "context": "",
+      "kind": "quote",
+      "author": "Robert Greene",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "knowledge"
+      ]
+    },
+    {
+      "id": "056fd8bb7bf0",
+      "text": "If ever you feel like an animal among men, be a lion.",
+      "context": "",
+      "kind": "quote",
+      "author": "Criss Jami",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "607af19a6891",
+      "text": "You must either modify your dreams or magnify your skills.",
+      "context": "",
+      "kind": "quote",
+      "author": "Jim Rohn",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "success",
+        "knowledge"
+      ]
+    },
+    {
+      "id": "2e2735f39360",
+      "text": "The very essence of instinct is that it's followed independently of reason.",
+      "context": "",
+      "kind": "quote",
+      "author": "Charles Darwin",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "1c0136affa23",
+      "text": "Listening well is as powerful as talking well, and is also as essential to true conversation.",
+      "context": "",
+      "kind": "quote",
+      "author": "Chinese Proverb",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "7b0898392b8c",
+      "text": "Rudeness is the weak man's imitation of strength.",
+      "context": "",
+      "kind": "quote",
+      "author": "Eric Hoffer",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "mental_strength"
+      ]
+    },
+    {
+      "id": "9126bc1e6682",
+      "text": "You can easily judge the character of a man by how he treats those who can do nothing for him.",
+      "context": "",
+      "kind": "quote",
+      "author": "Johann Wolfgang von Goethe",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "0fd62b05fbb2",
+      "text": "If no one ever broke the rules, then we'd never advance.",
+      "context": "",
+      "kind": "quote",
+      "author": "Simon Sinek",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "157ce434afe9",
+      "text": "Being an intellectual creates a lot of questions and no answers.",
+      "context": "",
+      "kind": "quote",
+      "author": "David Brinkley",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "7ababd7b660f",
+      "text": "What the caterpillar calls the end of the world, the master calls a butterfly.",
+      "context": "",
+      "kind": "quote",
+      "author": "Richard Bach",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "b00b2959a0c9",
+      "text": "The mind can calculate, but the spirit yearns, and the heart wants what the heart wants.",
+      "context": "",
+      "kind": "quote",
+      "author": "Stephen King",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "spirituality"
+      ]
+    },
+    {
+      "id": "b90be0f9f6ba",
+      "text": "Just do the best you can. No one can do more than that.",
+      "context": "",
+      "kind": "quote",
+      "author": "John Wooden",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "34a72eb1a045",
+      "text": "Progress lies not in enhancing what is, but in advancing toward what will be.",
+      "context": "",
+      "kind": "quote",
+      "author": "Kahlil Gibran",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "1b67f06351c2",
+      "text": "To travel is to be alive, but to get somewhere is to be dead.",
+      "context": "",
+      "kind": "quote",
+      "author": "Alan Watts",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "f2ae38a5e7f8",
+      "text": "Smell the cheese often so you know when it is getting old.",
+      "context": "",
+      "kind": "quote",
+      "author": "Spencer Johnson",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": []
+    },
+    {
+      "id": "f142fb2d0aee",
+      "text": "Respect other people's feelings. It might mean nothing to you, but it could mean everything to them.",
+      "context": "",
+      "kind": "quote",
+      "author": "Roy T. Bennett",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "relationships"
+      ]
+    },
+    {
+      "id": "c1795a5851fa",
+      "text": "Failure is an option, fear is not.",
+      "context": "",
+      "kind": "quote",
+      "author": "James Cameron",
+      "source_id": "zenquotes",
+      "source_name": "ZenQuotes API",
+      "source_type": "zenquotes",
+      "url": "https://zenquotes.io/api/quotes",
+      "license": "Free API. Terms require attribution (\"Inspirational quotes provided by ZenQuotes API\", linking to https://zenquotes.io) wherever their quotes are displayed, and rate limits apply. Quotes are third-party works: used here only as themes, never republished.",
+      "attribution": "Inspirational quotes provided by ZenQuotes API (https://zenquotes.io)",
+      "fetched_at": "2026-11-27T02:37:16Z",
+      "categories": [
+        "mental_strength"
+      ]
+    }
+  ]
 }
