@@ -1,4 +1,301 @@
 {
   "version": 1,
-  "queue": []
+  "updated_at": "2026-11-28T07:15:10Z",
+  "posts": [
+    {
+      "id": "GC-542332A6",
+      "text": "You don't need a better plan. You need the next ten minutes done properly.",
+      "category": "discipline",
+      "style": "two_liner",
+      "hashtags": [
+        "#Discipline"
+      ],
+      "created_at": "2026-11-28T07:15:10Z",
+      "scheduled_at": null,
+      "status": "QUEUED",
+      "quality_score": 92,
+      "content_hash": "542332a6e03d227e",
+      "posted_at": null,
+      "source": "sample"
+    },
+    {
+      "id": "GC-B3C6D57F",
+      "text": "Today: pick the one task you keep avoiding and work on it for 15 minutes before you open your phone.\n\nStarting is the real work.",
+      "category": "discipline",
+      "style": "daily_challenge",
+      "hashtags": [
+        "#Habits",
+        "#Consistency"
+      ],
+      "created_at": "2026-11-28T07:15:10Z",
+      "scheduled_at": null,
+      "status": "QUEUED",
+      "quality_score": 100,
+      "content_hash": "b3c6d57fd4e867e6",
+      "posted_at": null,
+      "source": "sample"
+    },
+    {
+      "id": "GC-02A1A527",
+      "text": "Ambition without a calendar is just a mood. Put your goal on a date, then work backwards until tomorrow has a task.",
+      "category": "success",
+      "style": "contrarian",
+      "hashtags": [
+        "#Success",
+        "#Goals"
+      ],
+      "created_at": "2026-11-28T07:15:10Z",
+      "scheduled_at": null,
+      "status": "QUEUED",
+      "quality_score": 100,
+      "content_hash": "02a1a527b51a8045",
+      "posted_at": null,
+      "source": "sample"
+    },
+    {
+      "id": "GC-0D55D39A",
+      "text": "If someone watched your week without hearing a word you said, what would they say you're working toward?",
+      "category": "success",
+      "style": "question",
+      "hashtags": [
+        "#Ambition"
+      ],
+      "created_at": "2026-11-28T07:15:10Z",
+      "scheduled_at": null,
+      "status": "QUEUED",
+      "quality_score": 80,
+      "content_hash": "0d55d39a637588d9",
+      "posted_at": null,
+      "source": "sample"
+    },
+    {
+      "id": "GC-4CFFA56C",
+      "text": "Most regrets are not about big failures. They are about the small calls, conversations and attempts we kept postponing until the chance was gone.",
+      "category": "life_lessons",
+      "style": "life_lesson",
+      "hashtags": [
+        "#LifeLessons"
+      ],
+      "created_at": "2026-11-28T07:15:10Z",
+      "scheduled_at": null,
+      "status": "QUEUED",
+      "quality_score": 82,
+      "content_hash": "4cffa56c55c38644",
+      "posted_at": null,
+      "source": "sample"
+    },
+    {
+      "id": "GC-998A840E",
+      "text": "Time doesn't ask whether you're ready. It keeps moving, so choose well today.",
+      "category": "life_lessons",
+      "style": "short_thought",
+      "hashtags": [
+        "#Wisdom"
+      ],
+      "created_at": "2026-11-28T07:15:10Z",
+      "scheduled_at": null,
+      "status": "QUEUED",
+      "quality_score": 92,
+      "content_hash": "998a840e905e6739",
+      "posted_at": null,
+      "source": "sample"
+    },
+    {
+      "id": "GC-378A6AC9",
+      "text": "Fear gets quieter once you start moving.\n\nTake the first awkward step today and let your confidence catch up.",
+      "category": "mental_strength",
+      "style": "two_liner",
+      "hashtags": [
+        "#MentalStrength",
+        "#Courage"
+      ],
+      "created_at": "2026-11-28T07:15:10Z",
+      "scheduled_at": null,
+      "status": "QUEUED",
+      "quality_score": 92,
+      "content_hash": "378a6ac9046ab4a9",
+      "posted_at": null,
+      "source": "sample"
+    },
+    {
+      "id": "GC-6D16AA4C",
+      "text": "A quick rule for hard days: do the smallest useful thing, then decide again. Progress is easier to restart than motivation.",
+      "category": "mental_strength",
+      "style": "mini_lesson",
+      "hashtags": [
+        "#Resilience"
+      ],
+      "created_at": "2026-11-28T07:15:10Z",
+      "scheduled_at": null,
+      "status": "QUEUED",
+      "quality_score": 86,
+      "content_hash": "6d16aa4cd550d452",
+      "posted_at": null,
+      "source": "sample"
+    },
+    {
+      "id": "GC-10A2B6ED",
+      "text": "Read ten pages of something that stretches you tonight. Then write one sentence about what you will do differently because of it.",
+      "category": "knowledge",
+      "style": "daily_challenge",
+      "hashtags": [
+        "#Reading",
+        "#Learning"
+      ],
+      "created_at": "2026-11-28T07:15:10Z",
+      "scheduled_at": null,
+      "status": "QUEUED",
+      "quality_score": 100,
+      "content_hash": "10a2b6ede4c0a4e6",
+      "posted_at": null,
+      "source": "sample"
+    },
+    {
+      "id": "GC-7B964E81",
+      "text": "Collecting courses is not learning. Pick one skill, build one small thing with it this week, and let the mistakes teach you.",
+      "category": "knowledge",
+      "style": "contrarian",
+      "hashtags": [
+        "#SelfGrowth"
+      ],
+      "created_at": "2026-11-28T07:15:10Z",
+      "scheduled_at": null,
+      "status": "QUEUED",
+      "quality_score": 92,
+      "content_hash": "7b964e81fc3cc926",
+      "posted_at": null,
+      "source": "sample"
+    },
+    {
+      "id": "GC-893C1E89",
+      "text": "Wealth often starts as a boring habit: spend a little less than you earn, then do it again next month without making it a drama.",
+      "category": "wealth",
+      "style": "life_lesson",
+      "hashtags": [
+        "#FinancialMindset"
+      ],
+      "created_at": "2026-11-28T07:15:10Z",
+      "scheduled_at": null,
+      "status": "QUEUED",
+      "quality_score": 80,
+      "content_hash": "893c1e899ff6076c",
+      "posted_at": null,
+      "source": "sample"
+    },
+    {
+      "id": "GC-98CC21B8",
+      "text": "What is one thing you bought this month that you would happily buy again, and one you would not? Your answer is a budget lesson.",
+      "category": "wealth",
+      "style": "question",
+      "hashtags": [
+        "#MoneyMindset"
+      ],
+      "created_at": "2026-11-28T07:15:10Z",
+      "scheduled_at": null,
+      "status": "QUEUED",
+      "quality_score": 76,
+      "content_hash": "98cc21b85d1c29e5",
+      "posted_at": null,
+      "source": "sample"
+    },
+    {
+      "id": "GC-DDFDF31B",
+      "text": "Self-respect sounds like a calm 'no' that you don't apologise for.",
+      "category": "relationships",
+      "style": "short_thought",
+      "hashtags": [
+        "#SelfRespect",
+        "#Boundaries"
+      ],
+      "created_at": "2026-11-28T07:15:10Z",
+      "scheduled_at": null,
+      "status": "QUEUED",
+      "quality_score": 76,
+      "content_hash": "ddfdf31b7e22ae49",
+      "posted_at": null,
+      "source": "sample"
+    },
+    {
+      "id": "GC-CF14D731",
+      "text": "Listening is a skill you can practise. In your next conversation, wait two full seconds before replying and notice how much more people tell you.",
+      "category": "relationships",
+      "style": "mini_lesson",
+      "hashtags": [
+        "#Relationships"
+      ],
+      "created_at": "2026-11-28T07:15:10Z",
+      "scheduled_at": null,
+      "status": "QUEUED",
+      "quality_score": 82,
+      "content_hash": "cf14d731d40c0a95",
+      "posted_at": null,
+      "source": "sample"
+    },
+    {
+      "id": "GC-AACE859A",
+      "text": "Put your shoes by the door tonight. Tomorrow, walk for twenty minutes before you check any message. Make showing up easy.",
+      "category": "fitness",
+      "style": "daily_challenge",
+      "hashtags": [
+        "#Fitness",
+        "#HealthyHabits"
+      ],
+      "created_at": "2026-11-28T07:15:10Z",
+      "scheduled_at": null,
+      "status": "QUEUED",
+      "quality_score": 100,
+      "content_hash": "aace859afbc482d2",
+      "posted_at": null,
+      "source": "sample"
+    },
+    {
+      "id": "GC-85E27B66",
+      "text": "Training is a conversation with your future self.\n\nSleep, water and a short walk are how you answer.",
+      "category": "fitness",
+      "style": "two_liner",
+      "hashtags": [
+        "#Health"
+      ],
+      "created_at": "2026-11-28T07:15:10Z",
+      "scheduled_at": null,
+      "status": "QUEUED",
+      "quality_score": 100,
+      "content_hash": "85e27b66f75a7202",
+      "posted_at": null,
+      "source": "sample"
+    },
+    {
+      "id": "GC-F71D269F",
+      "text": "Peace is not the absence of noise. It is knowing where to place your attention.",
+      "category": "spirituality",
+      "style": "short_thought",
+      "hashtags": [
+        "#InnerPeace"
+      ],
+      "created_at": "2026-11-28T07:15:10Z",
+      "scheduled_at": null,
+      "status": "QUEUED",
+      "quality_score": 82,
+      "content_hash": "f71d269f635e657d",
+      "posted_at": null,
+      "source": "sample"
+    },
+    {
+      "id": "GC-667DB291",
+      "text": "Tonight, write down three ordinary things that went right today. Gratitude gets easier once you start noticing.",
+      "category": "spirituality",
+      "style": "daily_challenge",
+      "hashtags": [
+        "#Gratitude",
+        "#Mindfulness"
+      ],
+      "created_at": "2026-11-28T07:15:10Z",
+      "scheduled_at": null,
+      "status": "QUEUED",
+      "quality_score": 100,
+      "content_hash": "667db291a109cb67",
+      "posted_at": null,
+      "source": "sample"
+    }
+  ]
 }

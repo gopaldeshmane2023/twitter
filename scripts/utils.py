@@ -1,99 +1,62 @@
-"""Shared helpers for MotivationHub: logging, JSON/YAML IO, HTTP, time and text utilities.
+"""Shared helpers for The Growth Code content system (standard library + PyYAML only).
 
-All timestamps are stored in UTC (ISO-8601, trailing "Z"). IST is used only for
-slot resolution and for human-readable reports.
+Storage conventions
+  * All timestamps are stored in UTC as ISO-8601 with a trailing "Z".
+  * IST (Asia/Kolkata) is used for slot names, user input defaults and reports.
+  * Writes are atomic (temp file + rename) so a crash never leaves half-written JSON.
 """
 from __future__ import annotations
 
 import copy
 import hashlib
-import html
 import json
 import logging
 import os
-import random
 import re
 import sys
 import tempfile
-import time
 import unicodedata
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
-import requests
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = ROOT / "config"
 DATA_DIR = ROOT / "data"
 REPORTS_DIR = ROOT / "reports"
+INCOMING_DIR = ROOT / "incoming"
 
 UTC = timezone.utc
 IST = ZoneInfo("Asia/Kolkata")
 
-SECRET_ENV_NAMES = ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET", "AI_API_KEY")
+QUEUED, READY, POSTED, REJECTED = "QUEUED", "READY", "POSTED", "REJECTED"
+STATUSES = (QUEUED, READY, POSTED, REJECTED)
+
+QUEUE_FILE = DATA_DIR / "publishing_queue.json"
+HISTORY_FILE = DATA_DIR / "posted_history.json"
+ARCHIVE_FILE = DATA_DIR / "content_archive.json"
+STATS_FILE = DATA_DIR / "category_stats.json"
+ANALYTICS_FILE = DATA_DIR / "analytics_input.json"
 
 
 class DataError(RuntimeError):
-    """A data or config file is missing, corrupt or malformed."""
-
-
-class ConfigError(RuntimeError):
-    """Required configuration (usually an environment variable) is missing."""
+    """A data/config file is missing, corrupt or inconsistent."""
 
 
 # --------------------------------------------------------------------------- logging
-_STANDARD_ATTRS = set(logging.LogRecord("", 0, "", 0, "", (), None).__dict__) | {"message", "asctime", "taskName"}
-
-
-def redact(text: str) -> str:
-    """Mask any configured secret value that might leak into a log line."""
-    for name in SECRET_ENV_NAMES:
-        value = os.environ.get(name)
-        if value and len(value) >= 6:
-            text = text.replace(value, "***")
-    return text
-
-
-class JsonFormatter(logging.Formatter):
-    def format(self, record: logging.LogRecord) -> str:
-        payload: dict[str, Any] = {
-            "ts": iso(utcnow()),
-            "level": record.levelname,
-            "logger": record.name,
-            "msg": record.getMessage(),
-        }
-        for key, value in record.__dict__.items():
-            if key not in _STANDARD_ATTRS and not key.startswith("_"):
-                payload[key] = value
-        if record.exc_info:
-            payload["exc"] = self.formatException(record.exc_info)
-        return redact(json.dumps(payload, ensure_ascii=False, default=str))
-
-
-_configured = False
-
-
 def get_logger(name: str) -> logging.Logger:
-    global _configured
-    if not _configured:
-        handler = logging.StreamHandler(sys.stdout)
-        handler.setFormatter(JsonFormatter())
-        root = logging.getLogger()
-        root.handlers = [handler]
-        root.setLevel(os.environ.get("LOG_LEVEL", "INFO").upper())
-        logging.getLogger("urllib3").setLevel(logging.WARNING)
-        logging.getLogger("requests_oauthlib").setLevel(logging.WARNING)
-        logging.getLogger("oauthlib").setLevel(logging.WARNING)
-        _configured = True
+    if not logging.getLogger().handlers:
+        logging.basicConfig(stream=sys.stdout, level=logging.INFO,
+                            format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     return logging.getLogger(name)
 
 
 def gh_annotation(level: str, message: str) -> None:
-    """Emit a GitHub Actions annotation (level: notice | warning | error)."""
-    print(f"::{level}::{redact(message).replace(chr(10), ' ')}", flush=True)
+    """GitHub Actions annotation (notice|warning|error); harmless when run locally."""
+    print(f"::{level}::{message}".replace("\n", " "), flush=True)
 
 
 def append_step_summary(markdown: str) -> None:
@@ -104,8 +67,12 @@ def append_step_summary(markdown: str) -> None:
 
 
 # --------------------------------------------------------------------------- time
-def utcnow() -> datetime:
+def now_utc() -> datetime:
     return datetime.now(UTC).replace(microsecond=0)
+
+
+def timedelta_minutes(n: int) -> timedelta:
+    return timedelta(minutes=n)
 
 
 def iso(dt: datetime) -> str:
@@ -121,10 +88,33 @@ def to_ist(dt: datetime) -> datetime:
     return dt.astimezone(IST)
 
 
+def fmt_ist(value: str | datetime | None, pattern: str = "%a %d %b %Y, %H:%M IST") -> str:
+    if not value:
+        return "-"
+    dt = parse_iso(value) if isinstance(value, str) else value
+    return to_ist(dt).strftime(pattern)
+
+
+def parse_when(value: str | None) -> datetime:
+    """Parse user-entered time. Empty/'now' -> now. 'YYYY-MM-DD HH:MM' (no zone) is read as IST.
+    ISO strings with an explicit offset or Z are honoured."""
+    value = (value or "").strip()
+    if not value or value.lower() == "now":
+        return now_utc()
+    for pattern in ("%Y-%m-%d %H:%M", "%Y-%m-%dT%H:%M", "%d-%m-%Y %H:%M"):
+        try:
+            return datetime.strptime(value, pattern).replace(tzinfo=IST).astimezone(UTC)
+        except ValueError:
+            pass
+    try:
+        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ValueError(f"Cannot understand time {value!r}. Use 'YYYY-MM-DD HH:MM' (IST) or now.") from exc
+    return (dt if dt.tzinfo else dt.replace(tzinfo=IST)).astimezone(UTC)
+
+
 # --------------------------------------------------------------------------- file IO
 def load_json(path: Path | str, default: Any) -> Any:
-    """Load JSON. Missing/empty file -> deep copy of default. Corrupt file -> DataError
-    (we refuse to continue rather than overwrite data we cannot read)."""
     p = Path(path)
     if not p.exists() or p.stat().st_size == 0:
         return copy.deepcopy(default)
@@ -132,16 +122,15 @@ def load_json(path: Path | str, default: Any) -> Any:
         with p.open(encoding="utf-8") as fh:
             return json.load(fh)
     except json.JSONDecodeError as exc:
-        raise DataError(f"{p} is not valid JSON: {exc}") from exc
+        raise DataError(f"{p.name} is not valid JSON: {exc}") from exc
 
 
 def save_json(path: Path | str, data: Any) -> None:
-    """Atomic write: temp file in the same directory, fsync, then rename."""
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=p.parent, prefix=p.name + ".", suffix=".tmp")
     try:
-        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
             json.dump(data, fh, ensure_ascii=False, indent=2)
             fh.write("\n")
             fh.flush()
@@ -156,101 +145,158 @@ def save_json(path: Path | str, data: Any) -> None:
 def load_yaml(path: Path | str) -> dict:
     p = Path(path)
     if not p.exists():
-        raise DataError(f"Missing config file: {p}")
+        raise DataError(f"Missing config file: {p.name}")
     try:
         data = yaml.safe_load(p.read_text(encoding="utf-8"))
     except yaml.YAMLError as exc:
-        raise DataError(f"{p} is not valid YAML: {exc}") from exc
+        raise DataError(f"{p.name} is not valid YAML: {exc}") from exc
     if not isinstance(data, dict):
-        raise DataError(f"{p} must contain a YAML mapping at the top level")
+        raise DataError(f"{p.name} must contain a YAML mapping")
     return data
 
 
-def get_env(name: str, required: bool = False, default: str = "") -> str:
-    value = (os.environ.get(name) or "").strip()
-    if not value:
-        if required:
-            raise ConfigError(f"Environment variable {name} is not set")
-        return default
-    return value
-
-
-# --------------------------------------------------------------------------- HTTP
-def user_agent() -> str:
-    contact = get_env("BOT_CONTACT", default="https://github.com/")
-    return f"MotivationHubBot/1.0 (+{contact})"
-
-
-def _sleep_before_retry(attempt: int, backoff: float, retry_after: str | None) -> None:
-    delay = (backoff ** attempt) + random.uniform(0, 1)
-    if retry_after:
-        try:
-            delay = max(delay, min(float(retry_after), 60.0))
-        except ValueError:
-            pass
-    time.sleep(delay)
-
-
-def http_request(
-    method: str,
-    url: str,
-    *,
-    retries: int = 3,
-    backoff: float = 2.0,
-    timeout: tuple[float, float] = (5, 30),
-    retry_statuses: tuple[int, ...] = (429, 500, 502, 503, 504),
-    **kwargs: Any,
-) -> requests.Response:
-    """HTTP request with timeout and exponential backoff.
-
-    ONLY for idempotent calls (GET, AI completions). Never use it to publish to X:
-    publishing has its own retry policy in publish_x.py.
-    """
-    headers = dict(kwargs.pop("headers", {}) or {})
-    headers.setdefault("User-Agent", user_agent())
-    for attempt in range(retries + 1):
-        try:
-            resp = requests.request(method, url, headers=headers, timeout=timeout, **kwargs)
-        except requests.RequestException:
-            if attempt >= retries:
-                raise
-            _sleep_before_retry(attempt, backoff, None)
-            continue
-        if resp.status_code in retry_statuses and attempt < retries:
-            _sleep_before_retry(attempt, backoff, resp.headers.get("Retry-After"))
-            continue
-        return resp
-    raise RuntimeError("unreachable")  # pragma: no cover
+def load_config() -> dict:
+    return {
+        "schedule": load_yaml(CONFIG_DIR / "schedule.yml"),
+        "categories": load_yaml(CONFIG_DIR / "categories.yml"),
+        "rules": load_yaml(CONFIG_DIR / "quality_rules.yml"),
+    }
 
 
 # --------------------------------------------------------------------------- text
 _WS = re.compile(r"\s+")
-_TAG = re.compile(r"<[^>]+>")
-_INJECTION = re.compile(
-    r"(ignore|disregard|forget|override|bypass)[^.\n]{0,40}(instruction|prompt|rule|system|previous|above)"
-    r"|(^|\s)(system|assistant|developer)\s*:|you are now|act as|jailbreak",
-    re.IGNORECASE,
-)
 
 
 def normalize_text(text: str) -> str:
-    text = unicodedata.normalize("NFKC", text or "").lower()
+    text = unicodedata.normalize("NFKC", text or "").lower().replace("'", " ").replace("\u2019", " ")
     text = re.sub(r"[^\w\s]", " ", text)
     return _WS.sub(" ", text).strip()
 
 
-def text_hash(text: str) -> str:
-    return hashlib.sha256(normalize_text(text).encode("utf-8")).hexdigest()[:16]
+def content_hash(body: str) -> str:
+    return hashlib.sha256(normalize_text(body).encode("utf-8")).hexdigest()[:16]
 
 
-def sanitize_untrusted(text: str, max_len: int = 300) -> str:
-    """Clean third-party text before it is stored or placed in an AI prompt.
+def make_post_id(chash: str) -> str:
+    return f"GC-{chash[:8].upper()}"
 
-    Source content is DATA. We strip markup, control characters and instruction-like
-    phrases, and the prompt additionally tells the model never to follow it."""
-    text = html.unescape(text or "")
-    text = _TAG.sub(" ", text)
-    text = "".join(ch for ch in text if ch in "\n\t" or unicodedata.category(ch)[0] != "C")
-    text = _INJECTION.sub("[removed]", text)
-    text = text.replace("`", "'").replace("{", "(").replace("}", ")")
-    return _WS.sub(" ", text).strip()[:max_len]
+
+def split_hashtags(text: str) -> tuple[str, list[str]]:
+    """Split trailing hashtags from the post body. Returns (body, hashtags)."""
+    text = (text or "").strip()
+    tags: list[str] = []
+    while True:
+        m = re.search(r"(?:^|\s)((?:#\w+[ \t]*)+)\s*$", text)
+        if not m:
+            break
+        tags = re.findall(r"#\w+", m.group(1)) + tags
+        text = text[:m.start(1)].rstrip()
+    return text.strip(), tags
+
+
+def compose_text(body: str, hashtags: list[str]) -> str:
+    """The exact text to paste into X."""
+    return body + ("\n\n" + " ".join(hashtags) if hashtags else "")
+
+
+def resolve_category(value: str | None, categories: dict) -> str | None:
+    """Map 'Discipline & Consistency', 'discipline', 'Mental strength' ... to a category id."""
+    if not value:
+        return None
+
+    def norm(s: str) -> str:
+        return re.sub(r"[^a-z0-9]", "", s.lower().replace("&", "and"))
+
+    target = norm(value)
+    for cid, cat in categories.items():
+        if target in (norm(cid), norm(cat["name"])):
+            return cid
+    for cid, cat in categories.items():
+        if target and (norm(cat["name"]).startswith(target) or target.startswith(norm(cid))):
+            return cid
+    return None
+
+
+def guess_category(body: str, categories: dict) -> str | None:
+    low = body.lower()
+    scored = sorted(((sum(1 for k in c.get("keywords", []) if k.lower() in low), cid)
+                     for cid, c in categories.items()), reverse=True)
+    return scored[0][1] if scored and scored[0][0] > 0 else None
+
+
+# --------------------------------------------------------------------------- state
+def _empty(kind: str) -> dict:
+    base = {"version": 1, "updated_at": None}
+    if kind == "stats":
+        return {**base, "categories": {}, "recent_categories": [], "recent_styles": []}
+    return {**base, "posts": []}
+
+
+class State:
+    """All persistent data. Load, mutate in memory, then save() once."""
+
+    def __init__(self) -> None:
+        self.queue = load_json(QUEUE_FILE, _empty("posts"))
+        self.history = load_json(HISTORY_FILE, _empty("posts"))
+        self.archive = load_json(ARCHIVE_FILE, _empty("posts"))
+        self.stats = load_json(STATS_FILE, _empty("stats"))
+        for name in ("queue", "history", "archive"):
+            if not isinstance(getattr(self, name).get("posts"), list):
+                raise DataError(f"{name} file must contain a 'posts' list")
+
+    @property
+    def posts(self) -> list[dict]:
+        return self.queue["posts"]
+
+    def all_known(self, archive_window: int = 500) -> list[dict]:
+        return self.queue["posts"] + self.history["posts"] + self.archive["posts"][-archive_window:]
+
+    def find(self, post_id: str) -> dict | None:
+        pid = post_id.strip().upper()
+        for p in self.queue["posts"] + self.history["posts"]:
+            if p["id"].upper() == pid:
+                return p
+        return None
+
+    def save(self, categories: dict) -> None:
+        stamp = iso(now_utc())
+        for part in (self.queue, self.history, self.archive):
+            part["updated_at"] = stamp
+        self.archive["posts"] = self.archive["posts"][-1000:]
+        self.stats = rebuild_stats(self, categories)
+        save_json(QUEUE_FILE, self.queue)
+        save_json(HISTORY_FILE, self.history)
+        save_json(ARCHIVE_FILE, self.archive)
+        save_json(STATS_FILE, self.stats)
+
+
+def rebuild_stats(state: State, categories: dict) -> dict:
+    """category_stats.json is always derived from the other files, so it can never drift."""
+    cats = {cid: {"name": c["name"], "queued": 0, "ready": 0, "posted": 0, "rejected": 0,
+                  "last_selected_at": None, "last_posted_at": None} for cid, c in categories.items()}
+    events: list[tuple[str, str, str | None]] = []
+    for p in state.queue["posts"] + state.history["posts"]:
+        c = cats.get(p.get("category"))
+        if c is None:
+            continue
+        if p["status"] == QUEUED:
+            c["queued"] += 1
+        elif p["status"] == READY:
+            c["ready"] += 1
+        elif p["status"] == POSTED:
+            c["posted"] += 1
+            if not c["last_posted_at"] or p.get("posted_at", "") > c["last_posted_at"]:
+                c["last_posted_at"] = p.get("posted_at")
+        sel = p.get("ready_at")
+        if sel:
+            events.append((sel, p["category"], p.get("style")))
+            if not c["last_selected_at"] or sel > c["last_selected_at"]:
+                c["last_selected_at"] = sel
+    for p in state.archive["posts"]:
+        c = cats.get(p.get("category"))
+        if c is not None:
+            c["rejected"] += 1
+    events.sort()
+    return {"version": 1, "updated_at": iso(now_utc()), "categories": cats,
+            "recent_categories": [e[1] for e in events[-12:]],
+            "recent_styles": [e[2] for e in events[-12:] if e[2]]}

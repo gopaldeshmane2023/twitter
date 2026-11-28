@@ -1,0 +1,89 @@
+name: Import posts
+
+# Imports a file from the incoming/ folder into the queue (validated, de-duplicated, scored).
+# Upload your file to incoming/ on github.com first, then run this workflow.
+# No secrets or API keys are used. Nothing is ever marked READY or POSTED here.
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "File inside incoming/ (e.g. incoming/claude_batch_1.txt). Blank = newest non-example file"
+        type: string
+        required: false
+      source:
+        description: "Label stored with the posts"
+        type: choice
+        options: [claude-web, gemini-web, ollama, manual]
+        default: claude-web
+      dry_run:
+        description: "Only show what would happen; save nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: growthcode-data
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Import
+        env:
+          FILE: ${{ inputs.file }}
+          SOURCE: ${{ inputs.source }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          f="$FILE"
+          if [ -z "$f" ]; then
+            f="$(ls -t incoming/*.json incoming/*.txt incoming/*.md 2>/dev/null | grep -v '/example_' | head -1 || true)"
+          fi
+          case "$f" in
+            incoming/*) ;;
+            *) echo "::error::The file must be inside the incoming/ folder (got '$f')."; exit 1 ;;
+          esac
+          if [ ! -f "$f" ]; then echo "::error::File not found: $f"; exit 1; fi
+          args=("$f" --source "$SOURCE")
+          [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
+          python scripts/import_posts.py "${args[@]}" | tee import_log.txt
+          { echo '```text'; cat import_log.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          rm -f import_log.txt
+
+      - name: Commit changes (only if something changed)
+        if: always()
+        run: |
+          git config user.name "growthcode-bot"
+          git config user.email "growthcode-bot@users.noreply.github.com"
+          git add data reports
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(data): import posts $(date -u +%Y-%m-%dT%H:%MZ)"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt ${attempt} failed; retrying..."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Could not push changes after 5 attempts"
+          exit 1

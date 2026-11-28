@@ -1,0 +1,42 @@
+name: Validate queue
+
+# Checks JSON/YAML syntax and data consistency. Read-only: it never changes files.
+on:
+  push:
+    paths:
+      - "data/**"
+      - "config/**"
+      - "scripts/**"
+      - ".github/workflows/**"
+  pull_request:
+  schedule:
+    - cron: "30 18 * * *"   # 18:30 UTC = 00:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: growthcode-validate
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Compile all scripts
+        run: python -m compileall -q scripts
+
+      - name: Validate configuration and data
+        run: python scripts/validate_posts.py

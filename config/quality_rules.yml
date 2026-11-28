@@ -1,0 +1,140 @@
+# Quality, originality and safety rules used by import_posts.py, generate_local.py
+# and validate_posts.py. Tune these to taste.
+
+min_quality_score: 60
+
+limits:
+  max_chars: 280            # weighted X length INCLUDING hashtags
+  min_body_chars: 40
+  max_body_chars: 250
+  max_hashtags: 3
+  max_emojis: 1
+  max_exclamations: 1
+  max_caps_ratio: 0.30
+
+duplicates:
+  seq_threshold: 0.75       # character-level similarity treated as near-duplicate
+  jaccard_threshold: 0.55   # word-overlap similarity treated as near-duplicate
+  same_opening_words: 5     # same first N words = repetitive variation
+  archive_window: 500       # how many rejected/archived posts are also checked
+
+styles:
+  - short_thought
+  - two_liner
+  - life_lesson
+  - contrarian
+  - question
+  - mini_lesson
+  - daily_challenge
+
+banned_hashtags: ["#Follow4Follow", "#F4F", "#Like4Like", "#FollowBack", "#Giveaway", "#Trending", "#RT", "#FF"]
+
+spam_phrases:
+  - follow me
+  - follow back
+  - retweet if
+  - rt if
+  - like and retweet
+  - giveaway
+  - click the link
+  - link in bio
+  - dm me
+  - buy now
+  - limited time
+  - guaranteed
+  - get rich quick
+  - passive income
+  - crypto
+  - bitcoin
+  - forex
+  - casino
+  - promo code
+  - subscribe
+
+# Openings that sound like generic AI motivation (hard reject)
+cliche_openings:
+  - in a world
+  - in today's
+  - remember that
+  - remember,
+  - here's
+  - here is
+  - let's
+  - embrace
+  - unlock
+  - imagine
+  - picture this
+  - are you ready
+  - ready to
+  - welcome
+  - life is a journey
+  - success is a journey
+  - the journey of
+
+# Overused phrases (each hit costs quality points; 3+ is a hard reject)
+cliche_phrases:
+  - game changer
+  - game-changer
+  - level up
+  - next level
+  - rise and grind
+  - hustle culture
+  - step out of your comfort zone
+  - comfort zone
+  - believe in yourself
+  - never give up
+  - dream big
+  - sky is the limit
+  - think outside the box
+  - good vibes
+  - delve
+  - tapestry
+  - unleash
+  - testament to
+  - at the end of the day
+  - the key to success
+  - it's not about the destination
+  - one day at a time
+  - you got this
+  - your only limit
+  - tough times don't last
+  - pain is temporary
+
+# Fragments of very well-known quotes (hard reject if present)
+famous_quote_fragments:
+  - be the change you wish to see
+  - the only thing we have to fear
+  - the journey of a thousand miles
+  - if you can dream it
+  - do what you love and you will never work
+  - fall seven times stand up eight
+  - you miss 100 of the shots
+  - the only way to do great work
+  - float like a butterfly
+  - that which does not kill us
+  - i think therefore i am
+  - the unexamined life
+  - what doesn t kill you
+  - ask not what your country
+  - we are what we repeatedly do
+  - a year from now you may wish
+  - the best time to plant a tree
+  - success is not final failure is not fatal
+  - stay hungry stay foolish
+  - carpe diem
+  - knowledge is power
+  - the only constant is change
+  - fortune favors the bold
+  - whether you think you can or you think you can t
+  - hard times create strong men
+  - it always seems impossible until it s done
+
+# Concrete everyday words: posts mentioning real, specific things score higher.
+concrete_words: [alarm, phone, desk, morning, tonight, today, tomorrow, calendar, inbox, mirror, bed, gym, notebook,
+  minute, minutes, hour, hours, week, weeks, monday, friday, lunch, dinner, kitchen, walk, book, page, pages,
+  email, screen, bag, shoes, water, coffee, list, draft, meeting, bank, savings, budget, door, call, text]
+
+action_words: [start, show, write, put, take, stop, choose, finish, ask, call, send, walk, read, delete, close,
+  plan, build, practice, repeat, rest, listen, say, leave, keep, set, try, do, begin, decide, cut]
+
+weak_openings: [i think, just remember, always remember, never forget, as we all know, we all know]

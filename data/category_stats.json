@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "updated_at": "2026-11-28T07:15:10Z",
+  "categories": {
+    "discipline": {
+      "name": "Discipline & Consistency",
+      "queued": 2,
+      "ready": 0,
+      "posted": 0,
+      "rejected": 0,
+      "last_selected_at": null,
+      "last_posted_at": null
+    },
+    "success": {
+      "name": "Success & Ambition",
+      "queued": 2,
+      "ready": 0,
+      "posted": 0,
+      "rejected": 0,
+      "last_selected_at": null,
+      "last_posted_at": null
+    },
+    "life_lessons": {
+      "name": "Life Lessons & Wisdom",
+      "queued": 2,
+      "ready": 0,
+      "posted": 0,
+      "rejected": 0,
+      "last_selected_at": null,
+      "last_posted_at": null
+    },
+    "mental_strength": {
+      "name": "Mental Strength",
+      "queued": 2,
+      "ready": 0,
+      "posted": 0,
+      "rejected": 0,
+      "last_selected_at": null,
+      "last_posted_at": null
+    },
+    "knowledge": {
+      "name": "Knowledge & Personal Growth",
+      "queued": 2,
+      "ready": 0,
+      "posted": 0,
+      "rejected": 0,
+      "last_selected_at": null,
+      "last_posted_at": null
+    },
+    "wealth": {
+      "name": "Wealth & Financial Mindset",
+      "queued": 2,
+      "ready": 0,
+      "posted": 0,
+      "rejected": 0,
+      "last_selected_at": null,
+      "last_posted_at": null
+    },
+    "relationships": {
+      "name": "Relationships & Self-Respect",
+      "queued": 2,
+      "ready": 0,
+      "posted": 0,
+      "rejected": 0,
+      "last_selected_at": null,
+      "last_posted_at": null
+    },
+    "fitness": {
+      "name": "Fitness & Health",
+      "queued": 2,
+      "ready": 0,
+      "posted": 0,
+      "rejected": 0,
+      "last_selected_at": null,
+      "last_posted_at": null
+    },
+    "spirituality": {
+      "name": "Spirituality & Inner Peace",
+      "queued": 2,
+      "ready": 0,
+      "posted": 0,
+      "rejected": 0,
+      "last_selected_at": null,
+      "last_posted_at": null
+    }
+  },
+  "recent_categories": [],
+  "recent_styles": []
+}

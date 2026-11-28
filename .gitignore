@@ -1,8 +1,3 @@
-# Secrets - never commit
-.env
-.env.*
-!.env.example
-
 # Python
 __pycache__/
 *.py[cod]
@@ -10,7 +5,11 @@ __pycache__/
 venv/
 .pytest_cache/
 
+# Local-only settings (nothing secret is required by this project)
+.env
+
 # OS / editor
 .DS_Store
+Thumbs.db
 .idea/
 .vscode/

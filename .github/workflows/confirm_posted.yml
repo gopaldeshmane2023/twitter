@@ -1,0 +1,145 @@
+name: Confirm posted
+
+# Your manual confirmation. Use this AFTER you have published on X.
+# Actions: posted | retry | reject | metrics.  No secrets or API keys are used.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "posted = I published it | retry = put it back in the queue | reject = discard | metrics = record X analytics"
+        type: choice
+        options: [posted, retry, reject, metrics]
+        default: posted
+      post_id:
+        description: "Post ID (e.g. GC-1A2B3C4D) or 'next' for the oldest READY post"
+        type: string
+        default: next
+      posted_at_ist:
+        description: "posted: when you posted, IST 'YYYY-MM-DD HH:MM' (blank = now)"
+        type: string
+        required: false
+      x_post_url:
+        description: "posted: optional link to your X post"
+        type: string
+        required: false
+      reason:
+        description: "reject: optional reason"
+        type: string
+        required: false
+      impressions:
+        description: "metrics: impressions"
+        type: string
+        required: false
+      likes:
+        description: "metrics: likes"
+        type: string
+        required: false
+      reposts:
+        description: "metrics: reposts"
+        type: string
+        required: false
+      replies:
+        description: "metrics: replies"
+        type: string
+        required: false
+      profile_visits:
+        description: "metrics: profile visits"
+        type: string
+        required: false
+      followers_gained:
+        description: "metrics: followers gained"
+        type: string
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: growthcode-data
+  cancel-in-progress: false
+
+jobs:
+  confirm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Apply action
+        env:
+          ACTION: ${{ inputs.action }}
+          POST_ID: ${{ inputs.post_id }}
+          POSTED_AT: ${{ inputs.posted_at_ist }}
+          X_URL: ${{ inputs.x_post_url }}
+          REASON: ${{ inputs.reason }}
+          IMPRESSIONS: ${{ inputs.impressions }}
+          LIKES: ${{ inputs.likes }}
+          REPOSTS: ${{ inputs.reposts }}
+          REPLIES: ${{ inputs.replies }}
+          PROFILE_VISITS: ${{ inputs.profile_visits }}
+          FOLLOWERS_GAINED: ${{ inputs.followers_gained }}
+        run: |
+          set -euo pipefail
+          case "$ACTION" in
+            posted)
+              args=(--post-id "${POST_ID:-next}")
+              [ -n "$POSTED_AT" ] && args+=(--posted-at "$POSTED_AT")
+              [ -n "$X_URL" ] && args+=(--url "$X_URL")
+              python scripts/mark_posted.py "${args[@]}"
+              ;;
+            retry)
+              python scripts/mark_posted.py --post-id "${POST_ID:-next}" --retry
+              ;;
+            reject)
+              python scripts/mark_posted.py --post-id "${POST_ID:-next}" --reject --reason "$REASON"
+              ;;
+            metrics)
+              args=()
+              [ -n "$POST_ID" ] && [ "$POST_ID" != "next" ] && args+=(--post-id "$POST_ID")
+              [ -n "$IMPRESSIONS" ] && args+=(--impressions "$IMPRESSIONS")
+              [ -n "$LIKES" ] && args+=(--likes "$LIKES")
+              [ -n "$REPOSTS" ] && args+=(--reposts "$REPOSTS")
+              [ -n "$REPLIES" ] && args+=(--replies "$REPLIES")
+              [ -n "$PROFILE_VISITS" ] && args+=(--profile-visits "$PROFILE_VISITS")
+              [ -n "$FOLLOWERS_GAINED" ] && args+=(--followers-gained "$FOLLOWERS_GAINED")
+              python scripts/add_metrics.py "${args[@]}"
+              ;;
+            *)
+              echo "Unknown action"; exit 1
+              ;;
+          esac
+
+      - name: Refresh daily report
+        run: python scripts/generate_report.py --daily
+
+      - name: Commit changes (only if something changed)
+        if: always()
+        run: |
+          git config user.name "growthcode-bot"
+          git config user.email "growthcode-bot@users.noreply.github.com"
+          git add data reports
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(data): confirm $(date -u +%Y-%m-%dT%H:%MZ)"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt ${attempt} failed; retrying..."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Could not push changes after 5 attempts"
+          exit 1

@@ -1,0 +1,76 @@
+name: Daily prepare (manual publishing)
+
+# Selects the next unused post and writes reports/daily_report.md.
+# It NEVER posts to X and NEVER marks anything POSTED. No secrets or API keys are used.
+on:
+  schedule:
+    - cron: "30 1 * * *"   # 01:30 UTC = 07:00 IST
+    - cron: "0 7 * * *"    # 07:00 UTC = 12:30 IST
+    - cron: "0 14 * * *"   # 14:00 UTC = 19:30 IST
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Slot to prepare (auto = latest slot whose time has passed, next = upcoming slot)"
+        type: choice
+        options: [auto, next, morning, afternoon, evening]
+        default: auto
+      force:
+        description: "Ignore the limit on unconfirmed READY posts"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: growthcode-data
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Select next post
+        env:
+          SLOT: ${{ inputs.slot || 'auto' }}
+          FORCE: ${{ inputs.force || 'false' }}
+        run: python scripts/select_daily_posts.py
+
+      - name: Generate daily report
+        if: always()
+        run: python scripts/generate_report.py --daily
+
+      - name: Commit changes (only if something changed)
+        if: always()
+        run: |
+          git config user.name "growthcode-bot"
+          git config user.email "growthcode-bot@users.noreply.github.com"
+          git add data reports
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(data): daily prepare $(date -u +%Y-%m-%dT%H:%MZ)"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt ${attempt} failed; retrying..."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Could not push changes after 5 attempts"
+          exit 1
