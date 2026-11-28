@@ -1,6 +1,22 @@
 {
   "version": 1,
   "posts": [],
-  "slots": {},
-  "attempts": []
+  "slots": {
+    "2026-11-28-afternoon": {
+      "status": "failed",
+      "slot": "afternoon",
+      "scheduled_for": "2026-11-28T07:00:00Z",
+      "at": "2026-11-28T09:03:32Z",
+      "error": "content generation failed: Environment variable AI_API_KEY is not set"
+    }
+  },
+  "attempts": [
+    {
+      "slot_id": "2026-11-28-afternoon",
+      "post_id": null,
+      "outcome": "failed",
+      "at": "2026-11-28T09:03:32Z",
+      "error": "content generation failed: Environment variable AI_API_KEY is not set"
+    }
+  ]
 }
