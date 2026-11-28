@@ -8,6 +8,13 @@
       "scheduled_for": "2026-11-28T07:00:00Z",
       "at": "2026-11-28T09:03:32Z",
       "error": "content generation failed: Environment variable AI_API_KEY is not set"
+    },
+    "2026-11-28-evening": {
+      "status": "failed",
+      "slot": "evening",
+      "scheduled_for": "2026-11-28T14:00:00Z",
+      "at": "2026-11-28T15:59:14Z",
+      "error": "content generation failed: Environment variable AI_API_KEY is not set"
     }
   },
   "attempts": [
@@ -16,6 +23,13 @@
       "post_id": null,
       "outcome": "failed",
       "at": "2026-11-28T09:03:32Z",
+      "error": "content generation failed: Environment variable AI_API_KEY is not set"
+    },
+    {
+      "slot_id": "2026-11-28-evening",
+      "post_id": null,
+      "outcome": "failed",
+      "at": "2026-11-28T15:59:14Z",
       "error": "content generation failed: Environment variable AI_API_KEY is not set"
     }
   ]
